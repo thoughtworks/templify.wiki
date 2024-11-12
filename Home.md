@@ -1,1 +1,21 @@
-Welcome to the Cookiecutter-Templater-for-Backstage wiki!
+# Usa Examples
+
+## XML Example
+Learn how to use Cookiecutter to replace placeholders in XML files.
+[View XML Example](url)
+
+## JSON Example
+Understand how to replace values in JSON files, including handling JSONPaths.
+[View JSON Example](url)
+
+## YAML Example
+For YAML configuration files, see how to handle placeholders and queries.
+[View YAML Example](url)
+
+## Plain Text Example
+Get an overview of using Cookiecutter for plain text replacements.
+[View Plain Text Example](url)
+
+## Java Example
+Use Cookiecutter for Java projects to replace package names, class names, and other code-related values.
+[View Java Example]
