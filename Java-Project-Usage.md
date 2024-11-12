@@ -112,3 +112,21 @@ package {{cookiecutter.package}}.interfaces;
 public class InterfaceClass {
 ...
 ```
+
+At the end the folder structure should be like this:
+```
+root
+└── src/ 
+|     └── main/java/{{cookiecutter.package}}/
+|                            └── MyClass.java
+|                            └── interfaces/
+|                                         └── InterfaceClass.java
+└── xmls/
+|      └── complex/
+|                └── generic_2.xml
+|      └── generic_1.xml
+└── ymls/
+|      └── generic1.yml
+└── maven-cookiecutter.yml
+└── pom.xml 
+``` 
