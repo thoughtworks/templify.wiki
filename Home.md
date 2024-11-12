@@ -2,7 +2,7 @@
 
 ### XML Example
 Learn how to use Cookiecutter to replace placeholders in XML files.  
-[View XML Example](url)
+[View XML Example](/wiki/XML-Usage)
 
 ### JSON Example
 Understand how to replace values in JSON files, including handling JSONPaths.  
