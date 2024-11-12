@@ -1,4 +1,4 @@
-# Usa Examples
+# Usage Examples
 
 ### XML Example
 Learn how to use Cookiecutter to replace placeholders in XML files.
