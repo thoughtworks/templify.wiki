@@ -6,7 +6,7 @@ Learn how to use Cookiecutter to replace placeholders in XML files.
 
 ### JSON Example
 Understand how to replace values in JSON files, including handling JSONPaths.  
-[View JSON Example](url)
+[View JSON Example](wiki/JSON-Usage)
 
 ### YAML Example
 For YAML configuration files, see how to handle placeholders and queries.  
