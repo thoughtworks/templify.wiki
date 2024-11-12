@@ -14,8 +14,8 @@ For YAML configuration files, see how to handle placeholders and queries.
 
 ### Plain Text Example
 Get an overview of using Cookiecutter for plain text replacements.  
-[View Plain Text Example](url)
+[View Plain Text Example - TODO](url)
 
 ### Java Example
 Use Cookiecutter for Java projects to replace package names, class names, and other code-related values.  
-[View Java Example](url)
+[View Java Example](wiki/Java-Project-Usage)
