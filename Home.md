@@ -10,7 +10,7 @@ Understand how to replace values in JSON files, including handling JSONPaths.
 
 ### YAML Example
 For YAML configuration files, see how to handle placeholders and queries.  
-[View YAML Example](url)
+[View YAML Example](wiki/YAML-Usage)
 
 ### Plain Text Example
 Get an overview of using Cookiecutter for plain text replacements.  
