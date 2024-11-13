@@ -58,6 +58,7 @@ The `pom.xml` file has several placeholders to automate common configurations:
    - **`/bookstore/book/author[text()='Kurt Cagle']`**: Replaces occurrences of `"Kurt Cagle"` in the `author` tag with the value from `cookiecutter.kurtCagle`.
    - **`/bookstore/book/year[text()='2005']`**: Changes the `year` from `"2005"` to the new value in `cookiecutter.NewYear`.
 
-
+### Example project
+You can see this example working [here](tree/main/src/test/resources-its/com/twlabs/mojos/CookieCutterMojoIT/basic_xml_example)
 
 
