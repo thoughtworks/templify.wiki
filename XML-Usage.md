@@ -40,7 +40,14 @@ This defines the handler type as `XmlHandler`, specifying that the operations pe
 Indicates the version of the API for handling XML configurations. Ensure compatibility by matching the correct API version.
 
 #### 3. `spec` Section
-Each element in the `spec` array defines a set of files to be processed along with specific placeholders.
+The element in the `spec` array defines a set of files to be processed along with specific placeholders.
+Each `spec` item contains:
+
+- **`files`**: Specifies the XML files in which replacements will occur. The paths are relative to the root of the project.
+- **`placeholders`**: Defines the placeholder operations within each file, where:
+  - **`match`**: Represents the XPath expression targeting the element or text to be replaced.
+  - **`replace`**: Specifies the placeholder value that will substitute the matched content. This value can reference an item in the `cookiecutter` configuration, providing flexibility to customize the output.
+
 
 ### Example Use Cases
 
