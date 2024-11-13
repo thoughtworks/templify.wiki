@@ -68,4 +68,5 @@ The `pom.xml` file has several placeholders to automate common configurations:
 ### Example project
 You can see this example working [here](/twlabs/Cookiecutter-Templater-for-Backstage/tree/main/src/test/resources-its/com/twlabs/mojos/CookieCutterMojoIT/basic_xml_example)
 
+If you want to see a more "complex" example, look [here](/twlabs/Cookiecutter-Templater-for-Backstage/tree/main/src/test/resources-its/com/twlabs/mojos/CookieCutterMojoIT/test_replace_json_file)
 
