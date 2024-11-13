@@ -58,8 +58,6 @@ The `pom.xml` file has several placeholders to automate common configurations:
    - **`/bookstore/book/author[text()='Kurt Cagle']`**: Replaces occurrences of `"Kurt Cagle"` in the `author` tag with the value from `cookiecutter.kurtCagle`.
    - **`/bookstore/book/year[text()='2005']`**: Changes the `year` from `"2005"` to the new value in `cookiecutter.NewYear`.
 
-## Summary
-This XML configuration enables flexible replacement for various fields within multiple XML files, streamlining project customization through centrally managed placeholders.
 
 
 
