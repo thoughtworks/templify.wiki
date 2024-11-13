@@ -1,65 +1,44 @@
-#### JSON
-To make replacements in JSON files, you should use a similar XML configuration, but instead of using XPath, you should use JSONPath.
-* `file:` Relative path to the JSON file from the project root.
-* `query:` Within the placeholders tag, provide the JASONpath for the JSON file attribute that needs to be changed.
-* `name:` It is the value that will be placed for the specified query field.
+## Overview
 
-Usage example:
-* Config
-```yaml
-mappings:
-  - file: jsons/my_json.xml
-    placeholders:
-      - query: $['name']
-        name: Cookiecutter.name
-      - query: $['age']
-        name: Cookiecutter.age
+The JSON handler allows you to define and replace specific JSON keys or values with placeholders configured through the Cookiecutter plugin. This setup is beneficial for projects where JSON files, such as environment configurations, require consistent updates or adaptations.
+
+## JSON Configuration Structure
+Below is an example configuration file for handling JSON files:
+
 ```
-- Before:
-```json
-{
-    "name": "David",
-    "age": 30,
-    "address": {
-        "street": "123 Main St",
-        "city": "New York",
-        "state": "NY",
-        "zip": "10001",
-        "name": "David House"
-    },
-    "hobbies": [
-        "Football",
-        "Cooking",
-        "Swimming"
-    ],
-    "languages": {
-        "French": "Beginner",
-        "German": "Intermediate",
-        "Spanish": "Advanced"
-    }
-}
+steps:
+  - kind: JsonHandler
+    apiVersion: v1
+    spec:
+      - files:
+          - env.json
+        placeholders:
+          - match: $['name']
+            replace: Cookiecutter.name
 ```
- - Expected result after running Cookie-Cutter Templater:
- ```json
- {
-    "name": {{Cookiecutter.name}},
-    "age": {{Cookiecutter.age}},
-    "address": {
-        "street": "123 Main St",
-        "city": "New York",
-        "state": "NY",
-        "zip": "10001",
-        "name": "David House"
-    },
-    "hobbies": [
-        "Football",
-        "Cooking",
-        "Swimming"
-    ],
-    "languages": {
-        "French": "Beginner",
-        "German": "Intermediate",
-        "Spanish": "Advanced"
-    }
-}
-```
+
+### Explanation of Key Sections
+
+#### 1. `kind: JsonHandler`
+This defines the handler type as `JsonHandler`, specifying that the operations pertain to JSON files.
+
+#### 2. `apiVersion: v1`
+Indicates the version of the API for handling JSON configurations. Ensure compatibility by matching the correct API version.
+
+#### 3. `spec` Section
+Each `spec` item contains:
+
+- **`files`**: Specifies the JSON files in which replacements will occur. The paths are relative to the root of the project.
+- **`placeholders`**: Defines the placeholder operations within each file, where:
+  - **`match`**: Represents the Json path expression targeting the element or text to be replaced.
+  - **`replace`**: Specifies the placeholder value that will substitute the matched content. This value can reference an item in the `cookiecutter` configuration, providing flexibility to customize the output.
+
+### Example Use Cases
+
+#### `env.json` Replacements
+The `env.json` file has a placeholder configured to automate specific values:
+
+* `$['name']`: Replaces the `name` field value with the value specified in `Cookiecutter.name`.
+
+### Example project
+You can see this example working [here](/twlabs/Cookiecutter-Templater-for-Backstage/tree/main/src/test/resources-its/com/twlabs/mojos/CookieCutterMojoIT/basic_json_example)
