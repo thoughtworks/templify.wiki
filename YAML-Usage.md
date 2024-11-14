@@ -1,75 +1,71 @@
-#### YAML
-The configuration structure for YAML files follows the pattern: file, placeholders, query, and name. Each of these attributes has the following function:
+This guide explains how to configure Cookiecutter for YAML files, allowing for the substitution of specific fields with defined placeholders, simplifying the setup of project-specific values.
 
-* `file:` Relative path of the YAML file from the project root.
-* `placeholders:` A set of queries and names to be processed during the plugin execution.
-* `query:` The YAML path to be located in the file. We use the [YAMLPath](https://github.com/yaml-path/YamlPath) project structure.
-* `name:` The value by which it should be replaced.
+### YAML File Configuration
+Cookiecutter uses a YAML configuration file with the structure below to enable replacement of specific values in the project’s YAML files.
 
-Usage example:
-* Config
 ```yaml
- mappings:
-   - file: yamls/generic1.yml
-      placeholders:
-        - query: mappings[0].file
-          name: newFile
-        - query: mappings[0].placeholders[0].query
-          name: Cookiecutter.query.project.groupId
-        - query: mappings[0].placeholders[0].name
-          name: Cookiecutter.replace.map.groupId
-        - query: mappings[0].placeholders[1].query
-          name: Cookiecutter.query.project.artifactId
-        - query: mappings[0].placeholders[1].name
-          name: Cookiecutter.replace.map.artifactId
+steps:
+  - kind: YmlHandler
+    apiVersion: v1
+    spec:
+      - files:
+          - yamls/generic1.yml
+        placeholders:
+          - match: mappings[0].file
+            replace: newFile
+          - match: mappings[0].placeholders[0].query
+            replace: cookiecutter.query.project.groupId
+          - match: mappings[0].placeholders[0].name
+            replace: cookiecutter.replace.map.groupId
+          - match: mappings[0].placeholders[1].query
+            replace: cookiecutter.match.project.artifactId
+          - match: mappings[0].placeholders[1].name
+            replace: cookiecutter.replace.map.artifactId
 ```
-- Before:
-```yaml
-mappings:
-  - file: pom.xml
-    placeholders:
-      - query: /project/groupId
-        name: Cookiecutter.param.groupId
-      - query: /project/artifactId
-        name: Cookiecutter.test.replace.map.artifactId
-      - query: /project/dependencies/dependency/scope[text()='test']
-        name: Cookiecutter.replace.map.scopes
-  - file: xmls/generic_1.xml
-    placeholders:
-      - query: /note/heading
-        name: New Reminder
-  - file: xmls/complex/generic_2.xml
-    placeholders:
-      - query: /bookstore/book/author[text()='Kurt Cagle']
-        name: Cookiecutter.kurtCagle
-      - query: /bookstore/book/year[text()='2005']
-        name: Cookiecutter.NewYear
-      - query: /bookstore/book/author[text()='replace ---- test']
-        name: Cookiecutter.kurtCagle
 
-```
- - Expected result after running Cookie-Cutter Templater:
- ```yaml
- ---
-mappings:
-  - file: "{{newFile}}"
-    placeholders:
-      - query: "{{Cookiecutter.query.project.groupId}}"
-        name: "{{Cookiecutter.replace.map.groupId}}"
-      - query: "{{Cookiecutter.query.project.artifactId}}"
-        name: "{{Cookiecutter.replace.map.artifactId}}"
-      - query: "/project/dependencies/dependency/scope[text()='test']"
-        name: Cookiecutter.replace.map.scopes
-  - file: xmls/generic_1.xml
-    placeholders:
-      - query: /note/heading
-        name: New Reminder
-  - file: xmls/complex/generic_2.xml
-    placeholders:
-      - query: "/bookstore/book/author[text()='Kurt Cagle']"
-        name: Cookiecutter.kurtCagle
-      - query: "/bookstore/book/year[text()='2005']"
-        name: Cookiecutter.NewYear
-      - query: "/bookstore/book/author[text()='replace ---- test']"
-        name: Cookiecutter.kurtCagle
-```
+### Explanation of Key Sections
+#### 1. `steps:`
+Defines a list of steps for Cookiecutter to execute. Each step specifies the handler type for a specific file (in this case, `YmlHandler`).
+
+#### 2. `kind: YmlHandler`
+Specifies the handler type that will process the file.
+
+#### 3. `apiVersion: v1`
+Indicates the version of the API for handling XML configurations. Ensure compatibility by matching the correct API version.
+
+#### 4. `spec`
+The element in the `spec` array defines a set of files to be processed along with specific placeholders.
+Each `spec` item contains:
+
+- **`files`**: Specifies the Yaml files in which replacements will occur. The paths are relative to the root of the project.
+- **`placeholders`**: Defines the placeholder operations within each file, where:
+  - **`match`**: The YAML path to be located in the file. We use the [YAMLPath](https://github.com/yaml-path/YamlPath) project structure.
+  - **`replace`**: Specifies the placeholder value that will substitute the matched content. This value can reference an item in the `cookiecutter` configuration, providing flexibility to customize the output.
+
+
+### Example project
+You can see this example working [here](/twlabs/Cookiecutter-Templater-for-Backstage/tree/main/src/test/resources-its/com/twlabs/mojos/CookieCutterMojoIT/basic_yml_example)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
