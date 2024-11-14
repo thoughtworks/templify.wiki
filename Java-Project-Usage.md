@@ -1,132 +1,145 @@
 #### Java file and packages
-The plugin has the ability to perform value replacement within the Java structure. The configuration is slightly different from other file types (XML, JSON, and YAML) because instead of specifying the file path, you need to provide the classpath (for both code and tests) and indicate that the structure is Java. It follows the following structure:
-
-* `type:` Attribute to specify the type of structure to be worked with, in this case, it is Java.
-* `base_dir:` Location of the classpath to be worked with. In this version, separate configurations for the main classpath and test classpath are still required.
-* `placeholder:` Follows the previous structure of containing the query and name.
-* `query:` The part of the package that will be replaced by a new value.
-* `name:` The value that will be used for replacement.
+This guide provides a step-by-step example for configuring the Cookiecutter plugin to perform automated package name replacements in Java files, particularly useful when managing multiple files under a large package structure. This example will cover how to replace package names consistently throughout a sample project.
 
 Let's use a simple project structure to illustrate the usage of the plugin. 
 The project structure will be as follows:
 ```
 root
 └── src/ 
-|     └── main/java/com/myPackage/
-|                            └── MyClass.java
-|                            └── interfaces/
-|                                         └── InterfaceClass.java
-└── xmls/
-|      └── complex/
-|                └── generic_2.xml
-|      └── generic_1.xml
-└── ymls/
-|      └── generic1.yml
+|     └── main/java/br/com/client/sfc/datalake/sfcdatatransferdatalake/
+|                                                                   └── adapters/
+|                                                                           └── MyAdapter.java
+|                                                                   └── controllers/
+|                                                                           └── MyAdapter.java
+|                                                                   └── domains/
+|                                                                           └── MyDomain.java
+|                                                                   └── exceptions/
+|                                                                           └── MyException.java
+|                                                                   └── Application.java
 └── maven-cookiecutter.yml
 └── pom.xml 
 ```
-For this example, the plugin configuration file will be formatted as follows:
+
+In this project, we have Java files with the same base package br.com.client.sfc.datalake.sfcdatatransferdatalake in various directories under src/main/java.
+
+### Yaml Configuration
+
+The Cookiecutter plugin configuration for this project is set up as follows in the maven-cookiecutter.yml file:
 ```yaml
-mappings:
-  - file: pom.xml
-    placeholders:
-      - query: /project/groupId
-        name: Cookiecutter.param.groupId
-      - query: /project/artifactId
-        name: Cookiecutter.test.replace.map.artifactId
-      - query: /project/dependencies/dependency/scope[text()='test']
-        name: Cookiecutter.replace.map.scopes
-
-  - file: xmls/generic_1.xml
-    placeholders:
-      - query: /note/heading
-        name: New Reminder
-
-  - file: xmls/complex/generic_2.xml
-    placeholders:
-      - query: /bookstore/book/author[text()='Kurt Cagle']
-        name: Cookiecutter.kurtCagle
-      - query: /bookstore/book/year[text()='2005']
-        name: Cookiecutter.NewYear
-
-  - file: yamls/generic1.yml
-    placeholders:
-      - query: mappings[0].file
-        name: newFile
-      - query: mappings[0].placeholders[0].query
-        name: Cookiecutter.query.project.groupId
-      - query: mappings[0].placeholders[0].name
-        name: Cookiecutter.replace.map.groupId
-      - query: mappings[0].placeholders[1].query
-        name: Cookiecutter.query.project.artifactId
-      - query: mappings[0].placeholders[1].name
-        name: Cookiecutter.replace.map.artifactId
-
-  - type: java
-    base_dir: src/main/java
-    placeholders:
-      - query: com.myPackage
-        name: cookiecutter.package
+steps:
+  - kind: XmlHandler
+    apiVersion: v1
+    spec:
+      - files:
+          - pom.xml
+        placeholders:
+          - match: /project/groupId
+            replace: cookiecutter.groupId
+          - match: /project/artifactId
+            replace: cookiecutter.artifactId
+  - kind: JavaHandler
+    apiVersion: v1
+    spec:
+      - placeholders:
+          - match: br.com.client.sfc.datalake.sfcdatatransferdatalake
+            replace: cookiecutter.package
+        baseDir: src/main/java
 ```
 
-##### The expected behavior for each of the files will be described below for type `java`:
-###### Before MyClass.java
+#### `spec` Configuration Details
+**Files under:** `src/main/java/*`
+For Java files located in `src/main/java`, the `spec` configuration enables the following operations:
+
+1. `placeholders` Specifies the patterns in the Java files that will be replaced.
+* `match:` Finds occurrences of the base package name (br.com.client.sfc.datalake.sfcdatatransferdatalake).
+* `replace:` Substitutes the found pattern with cookiecutter.package.
+
+2. `baseDir` Specifies the root directory where the `JavaHandler` should apply the placeholder replacements.
+Here, it is set to `src/main/java`, covering all Java files in subdirectories.
+
+
+
+
+
+
+#### Expected Behavior in Java Files
+###### Before `MyAdapter.java`
 ```Java
-package com.myPackage;
+package br.com.client.sfc.datalake.sfcdatatransferdatalake.adapters;
 
 /**
- * ...
+ * MyAdapter
  */
-public class MyClass {
-...
+public class MyAdapter {
+
+
+}
+
 ```
-###### After MyClass.java
+###### After `MyAdapter.java`
 ```java
-package {{cookiecutter.package}};
+package {{cookiecutter.package}}.adapters;
 
 /**
  * ...
  */
-public class MyClass {
-...
+public class MyAdapter {
+
 ```
 
 
-###### Before InterfaceClass.java
+###### Before `MyDomain.java`
 ```Java
-package com.myPackage.interfaces;
+package br.com.client.sfc.datalake.sfcdatatransferdatalake.domain;
+
+import java.util.List;
+import br.com.client.sfc.datalake.sfcdatatransferdatalake.controllers.*;
+import br.com.client.sfc.datalake.sfcdatatransferdatalake.adapters.MyAdapter;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 
 /**
- * InterfaceClass
+ * MyDomain
  */
-public class InterfaceClass {
+public class MyDomain {
 ...
 ```
-###### After InterfaceClass.java
+###### After `InterfaceClass.java`
 ```Java
-package {{cookiecutter.package}}.interfaces;
+package {{cookiecutter.package}}.domain;
+
+import java.util.List;
+import {{cookiecutter.package}}.controllers.*;
+import {{cookiecutter.package}}.adapters.MyAdapter;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 
 /**
- * InterfaceClass
+ * MyDomain
  */
-public class InterfaceClass {
+public class MyDomain {
 ...
 ```
 
-At the end the folder structure should be like this:
+#### Final Project Structure
+
+After applying Cookiecutter, the structure should look like this, with the `{{cookiecutter.package}}` placeholder replaced by the defined package name in your `cookiecutter` configuration:
 ```
 root
 └── src/ 
 |     └── main/java/{{cookiecutter.package}}/
-|                            └── MyClass.java
-|                            └── interfaces/
-|                                         └── InterfaceClass.java
-└── xmls/
-|      └── complex/
-|                └── generic_2.xml
-|      └── generic_1.xml
-└── ymls/
-|      └── generic1.yml
-└── maven-cookiecutter.yml
+|                                         └── adapters/
+|                                                  └── MyAdapter.java
+|                                         └── controllers/
+|                                                  └── MyAdapter.java
+|                                         └── domains/
+|                                                  └── MyDomain.java
+|                                         └── exceptions/
+|                                                  └── MyException.java
+|                                         └── Application.java
 └── pom.xml 
 ``` 
+
+This setup allows the Cookiecutter plugin to handle large Java projects by updating package names automatically, making it easier to maintain a structured, adaptable codebase.
