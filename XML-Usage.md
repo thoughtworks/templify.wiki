@@ -66,7 +66,7 @@ The `pom.xml` file has several placeholders to automate common configurations:
    - **`/bookstore/book/year[text()='2005']`**: Changes the `year` from `"2005"` to the new value in `templify.NewYear`.
 
 ### Example project
-You can see this example working [here](/twlabs/templify/tree/main/src/test/resources-its/com/twlabs/mojos/TemplifyIT/basic_xml_example)
+You can see this example working [here](/thoughtworks/templify/tree/main/src/test/resources-its/com/thoughtworks/mojos/TemplifyIT/basic_xml_example)
 
-If you want to see a more "complex" example, look [here](/twlabs/templify/tree/main/src/test/resources-its/com/twlabs/mojos/TemplifyIT/test_replace_json_file)
+If you want to see a more "complex" example, look [here](/thoughtworks/templify/tree/main/src/test/resources-its/com/thoughtworks/mojos/TemplifyIT/test_replace_json_file)
 
