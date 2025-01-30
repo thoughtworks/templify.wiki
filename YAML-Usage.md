@@ -44,7 +44,7 @@ Each `spec` item contains:
 
 
 ### Example project
-You can see this example working [here](/twlabs/Templify/tree/main/src/test/resources-its/com/twlabs/mojos/TemplifyIT/basic_yml_example)
+You can see this example working [here](/thoughtworks/Templify/tree/main/src/test/resources-its/com/thoughtworks/mojos/TemplifyIT/basic_yml_example)
 
 
 
